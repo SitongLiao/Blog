@@ -1,0 +1,12 @@
+<!-- blogs/templates/blogs/new_blog.html -->
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>创建新博客</h1>
+    
+    <form action="{% url 'blogs:new_blog' %}" method='post'>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button name="submit" class="btn">创建博客</button>
+    </form>
+{% endblock content %}

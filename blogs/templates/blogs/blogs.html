@@ -1,0 +1,28 @@
+<!-- blogs/templates/blogs/blogs.html -->
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>博客列表</h1>
+    
+    {% if blogs %}
+        {% for blog in blogs %}
+            <div class="blog-card">  <!-- 添加博客卡片样式 -->
+                <h3>
+                    <a href="{% url 'blogs:blog' blog.id %}">{{ blog.title }}</a>
+                </h3>
+                <div class="post-meta">
+                    <span>创建者: {{ blog.owner.username }}</span> |
+                    <span>创建时间: {{ blog.date_created|date:'Y-m-d H:i' }}</span>
+                </div>
+                <p>{{ blog.description|truncatechars:100 }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-message">暂无博客，快来创建第一个博客吧！</div>
+    {% endif %}
+    
+    {% if user.is_authenticated %}
+        <!-- 添加按钮样式 -->
+        <a href="{% url 'blogs:new_blog' %}" class="btn">创建新博客</a>
+    {% endif %}
+{% endblock content %}

@@ -1,0 +1,172 @@
+/* blogs/static/blogs/css/style.css */
+/* 基础重置：消除浏览器默认样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* 页面整体样式 */
+body {
+    background-color: #f8f9fa;  /* 浅灰色背景 */
+    color: #333;                /* 深灰色文字 */
+    line-height: 1.6;           /* 行高，提升可读性 */
+    max-width: 1200px;          /* 页面最大宽度 */
+    margin: 0 auto;             /* 居中显示 */
+    padding: 20px;              /* 内边距 */
+}
+
+/* 链接样式 */
+a {
+    color: #007bff;             /* 蓝色链接 */
+    text-decoration: none;      /* 去掉下划线 */
+    transition: color 0.3s;     /*  hover过渡效果 */
+}
+
+a:hover {
+    color: #0056b3;             /*  hover变深蓝 */
+    text-decoration: underline; /*  hover显示下划线 */
+}
+
+/* 导航栏样式 */
+.nav-bar {
+    background-color: #fff;     /* 白色背景 */
+    padding: 15px 20px;         /* 内边距 */
+    border-radius: 8px;         /* 圆角 */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 轻微阴影 */
+    margin-bottom: 30px;        /* 底部外边距 */
+}
+
+.nav-bar p {
+    font-size: 16px;
+}
+
+/* 按钮/表单提交按钮样式 */
+button, .btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #0056b3;
+}
+
+/* 登出按钮特殊样式（消除默认表单样式） */
+.nav-bar form button {
+    background: none;
+    color: #007bff;
+    padding: 0;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.nav-bar form button:hover {
+    background: none;
+    color: #0056b3;
+}
+
+/* 标题样式 */
+h1 {
+    color: #212529;
+    margin-bottom: 20px;
+    font-size: 28px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+h2 {
+    color: #495057;
+    margin: 20px 0 15px;
+    font-size: 22px;
+}
+
+h3 {
+    color: #6c757d;
+    margin: 15px 0 10px;
+    font-size: 18px;
+}
+
+/* 卡片/博文容器样式 */
+.post-card, .blog-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* 博文信息（时间/作者）样式 */
+.post-meta {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 表单样式 */
+form {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    max-width: 800px;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+form textarea {
+    min-height: 200px;
+    resize: vertical; /* 允许垂直调整大小 */
+}
+
+/* 空数据提示样式 */
+.empty-message {
+    color: #6c757d;
+    font-size: 16px;
+    text-align: center;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 响应式设计：适配手机端 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    h2 {
+        font-size: 20px;
+    }
+    
+    form {
+        padding: 15px;
+    }
+}

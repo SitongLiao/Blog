@@ -1,0 +1,26 @@
+<!-- blogs/templates/blogs/index.html -->
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>最新博文</h1>
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-card">  <!-- 添加博文卡片样式 -->
+                <h3>
+                    <a href="{% url 'blogs:blog' post.blog.id %}">{{ post.title }}</a>
+                </h3>
+                <!-- 博文元信息：添加post-meta样式 -->
+                <div class="post-meta">
+                    <span>发表于: {{ post.date_published|date:'Y-m-d H:i' }}</span> |
+                    <span>作者: {{ post.owner.username }}</span> |
+                    <span>所属博客: {{ post.blog.title }}</span>
+                </div>
+                <p>{{ post.content|truncatechars:200 }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <!-- 空数据提示：添加empty-message样式 -->
+        <div class="empty-message">暂无博文，快来发布第一篇吧！</div>
+    {% endif %}
+{% endblock content %}

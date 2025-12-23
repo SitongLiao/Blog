@@ -1,0 +1,15 @@
+<!-- templates/registration/login.html -->
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block content %}
+    <h1>用户登录</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button name="submit" class="btn">登录</button>
+        <!-- 隐藏字段：登录后跳转回原页面 -->
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+{% endblock content %}

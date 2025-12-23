@@ -1,0 +1,39 @@
+<!-- blogs/templates/blogs/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客系统</title>
+    <link rel="stylesheet" href="{% static 'blogs/css/style.css' %}">
+</head>
+<body>
+    <div class="nav-bar">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <!-- 左侧导航链接 -->
+            <div>
+                <a href="{% url 'blogs:index' %}">首页</a> -
+                <a href="{% url 'blogs:blogs' %}">博客列表</a>
+            </div>
+            <!-- 右侧用户信息/登录注册 -->
+            <div>
+                {% if user.is_authenticated %}
+                    <span>你好, {{ user.username }}!</span>
+                    <form method="post" action="{% url 'logout' %}" style="display: inline; margin-left: 10px;">
+                        {% csrf_token %}
+                        <button type="submit" style="padding: 2px 8px;">退出登录</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">登录</a> -
+                    <a href="{% url 'blogs:register' %}">注册</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        {% block content %}{% endblock content %}
+    </div>
+</body>
+</html>
